@@ -1,0 +1,15 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/acme_widget_basket'
+
+basket = AcmeWidgetBasket::Factory.build_basket
+
+ARGV.each do |code|
+  basket.add(code)
+rescue AcmeWidgetBasket::UnknownProductError => e
+  warn e.message
+  exit 1
+end
+
+puts basket.total
